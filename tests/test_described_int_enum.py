@@ -64,3 +64,32 @@ def test_value_of_wrong_type() -> None:
 
         class WrongStatus(DescribedIntEnum):
             ONE = "1", "One"
+
+
+def test_description_of_wrong_type() -> None:
+    with pytest.raises(TypeError, match="Description must be of type str or None, got int 2"):
+
+        class WrongStatus(DescribedIntEnum):
+            ONE = 1, 2
+
+
+def test_value_is_plain_int() -> None:
+    class Answer(DescribedIntEnum):
+        YES = True, "Positive answer"
+        DONE = TaskStatus.DONE, "Same value as TaskStatus.DONE"
+
+    assert Answer.YES.value == 1
+    assert type(Answer.YES.value) is int
+    assert type(Answer.DONE.value) is int
+    assert Answer(3) is Answer.DONE
+
+
+def test_auto() -> None:
+    class Priority(DescribedIntEnum):
+        LOW = enum.auto(), "Low priority"
+        HIGH = enum.auto()
+
+    assert Priority.LOW.value == 1
+    assert Priority.LOW.description == "Low priority"
+    assert Priority.HIGH.value == 2
+    assert Priority.HIGH.description is None

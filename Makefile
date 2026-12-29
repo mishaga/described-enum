@@ -23,4 +23,4 @@ test-report:
 	uv run pytest -p no:warnings --cov=described_enum --cov-report=html
 
 pre-commit:
-	pre-commit install
+	uv run pre-commit install

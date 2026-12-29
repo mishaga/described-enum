@@ -68,3 +68,29 @@ def test_alias() -> None:
 
     assert Answer["Y"] is Answer.YES
     assert Answer["Y"].description == "Positive answer"
+
+
+def test_tuple_value_needs_description() -> None:
+    with pytest.raises(TypeError, match="Description must be of type str or None, got int 0"):
+
+        class Point(DescribedEnum):
+            ORIGIN = (0, 0)
+
+
+def test_tuple_value_without_description() -> None:
+    class Point(DescribedEnum):
+        ORIGIN = (0, 0), None
+
+    assert Point.ORIGIN.value == (0, 0)
+    assert Point.ORIGIN.description is None
+
+
+def test_auto() -> None:
+    class Color(DescribedEnum):
+        RED = enum.auto(), "Red colour"
+        GREEN = enum.auto()
+
+    assert Color.RED.value == 1
+    assert Color.RED.description == "Red colour"
+    assert Color.GREEN.value == 2
+    assert Color.GREEN.description is None

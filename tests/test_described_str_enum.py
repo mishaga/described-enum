@@ -62,3 +62,30 @@ def test_value_of_wrong_type() -> None:
 
         class WrongFormat(DescribedStrEnum):
             ONE = 1, "One"
+
+
+def test_description_of_wrong_type() -> None:
+    with pytest.raises(TypeError, match="Description must be of type str or None, got int 1"):
+
+        class WrongFormat(DescribedStrEnum):
+            ONE = "one", 1
+
+
+def test_value_is_plain_str() -> None:
+    class Alias(DescribedStrEnum):
+        JSON = Format.JSON, "Same value as Format.JSON"
+
+    assert Alias.JSON.value == "json"
+    assert type(Alias.JSON.value) is str
+    assert Alias("json") is Alias.JSON
+
+
+def test_auto() -> None:
+    class Color(DescribedStrEnum):
+        RED = enum.auto(), "Red colour"
+        GREEN = enum.auto()
+
+    assert Color.RED.value == "red"
+    assert Color.RED.description == "Red colour"
+    assert Color.GREEN.value == "green"
+    assert Color.GREEN.description is None
