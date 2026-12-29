@@ -1,7 +1,11 @@
-from ._classes import DescribedIntEnum, DescribedStrEnum, DescribedEnum
+"""Python Enums with description property."""
+
+from ._enum import DescribedEnum
+from ._int_enum import DescribedIntEnum
+from ._str_enum import DescribedStrEnum
 
 __all__ = (
-    'DescribedIntEnum',
-    'DescribedStrEnum',
-    'DescribedEnum',
+    "DescribedEnum",
+    "DescribedIntEnum",
+    "DescribedStrEnum",
 )
