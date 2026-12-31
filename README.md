@@ -71,6 +71,22 @@ print(Planet.EARTH.value)  # will print tuple (3, 'earth')
 print(Planet.EARTH.description)  # will print str 'Our home'
 ```
 
+The description is optional. If it is omitted, `description` is `None`:
+
+```python
+from described_enum import DescribedStrEnum
+
+
+class Color(DescribedStrEnum):
+    RED = "red", "The color of blood"
+    GREEN = "green"
+
+
+print(Color.RED.description)  # will print str 'The color of blood'
+print(Color.GREEN.value)  # will print str 'green'
+print(Color.GREEN.description)  # will print None
+```
+
 
 ## Notes
 

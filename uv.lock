@@ -216,7 +216,7 @@ wheels = [
 
 [[package]]
 name = "described-enum"
-version = "0.0.2"
+version = "1.0.0"
 source = { editable = "." }
 
 [package.dev-dependencies]
